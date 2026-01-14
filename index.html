@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>Share Flex Message Ready</title>
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: #eef2ff;
+        }
+        .msg {
+            display: none;
+            padding: 20px 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            font-size: 18px;
+            text-align: center;
+            color: #333;
+        }
+        #errorMsg { 
+            color: #d9534f;
+            word-break: break-word;
+            max-width: 80vw;
+        }
+    </style>
+</head>
+<body>
+    <div class="msg" id="loadingMsg">⏳ กำลังเริ่มต้น LIFF และเตรียมการแชร์...</div>
+    <div class="msg" id="successMsg">✅ แชร์ให้เพื่อน ๆ สำเร็จแล้ว</div>
+    <div class="msg" id="errorMsg">❌ เกิดข้อผิดพลาดในการแชร์</div> 
+
+    <script>
+        // โครงสร้าง Flex Message ที่ถูกต้อง
+        const flexMessage = {
+            type: "flex",
+            altText: "📚 แนะนำหนังสือน่าอ่าน โดย นตท.ชั้นปีที่ 2",
+            contents: {
+                "type": "carousel",
+                "contents": [
+                    {
+                        "type": "bubble",
+                        "body": {
+                            "type": "box",
+                            "layout": "vertical",
+                            "contents": [
+                                {
+                                    "type": "image",
+                                    "url": "https://img5.pic.in.th/file/secure-sv1/5fa4ecd6e7c1b0c3b13819754711ed7b.gif",
+                                    "size": "full",
+                                    "animated": true,
+                                    "aspectMode": "cover",
+                                    "aspectRatio": "2.3:3"
+                                },
+                                {
+                                    "type": "button",
+                                    "action": {
+                                        "type": "uri",
+                                        "uri": "https://line.me/",
+                                        "label": "ดูรายละเอียด"
+                                    },
+                                    "position": "absolute",
+                                    "offsetTop": "70%",
+                                    "offsetEnd": "18%",
+                                    "offsetStart": "15%"
+                                }
+                            ],
+                            "paddingAll": "none",
+                            "backgroundColor": "#66FFCC"
+                        }
+                    },
+                    {
+                        "type": "bubble",
+                        "hero": {
+                            "type": "image",
+                            "url": "https://img2.pic.in.th/pic/-12d65032914648a66.gif",
+                            "size": "full",
+                            "aspectMode": "cover",
+                            "aspectRatio": "2.9:3",
+                            "animated": true,
+                            "action": {
+                                "type": "uri",
+                                "label": "เปิดอ่าน",
+                                "uri": "https://www.canva.com/"
+                            }
+                        },
+                        "body": {
+                            "type": "box",
+                            "layout": "vertical",
+                            "backgroundColor": "#66FFCC",
+                            "contents": [
+                                {
+                                    "type": "text",
+                                    "text": "Self discipline",
+                                    "weight": "bold",
+                                    "size": "md",
+                                    "color": "#4A148C",
+                                    "wrap": true
+                                },
+                                {
+                                    "type": "text",
+                                    "text": "แนะนำโดย : นตท.คุณานนต์ ศ.",
+                                    "size": "sm",
+                                    "color": "#6A1B9A",
+                                    "wrap": true
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "type": "bubble",
+                        "hero": {
+                            "type": "image",
+                            "url": "https://img2.pic.in.th/pic/440792408e4fa08d23c22e.jpg",
+                            "size": "full",
+                            "aspectMode": "cover",
+                            "aspectRatio": "2.9:3",
+                            "action": {
+                                "type": "uri",
+                                "label": "ดูคลิป",
+                                "uri": "https://youtube.com/shorts/EX8llVdEC5E"
+                            }
+                        },
+                        "body": {
+                            "type": "box",
+                            "layout": "vertical",
+                            "backgroundColor": "#66CCCC",
+                            "contents": [
+                                {
+                                    "type": "text",
+                                    "text": "แนะนำหนังสือ",
+                                    "weight": "bold",
+                                    "size": "md",
+                                    "color": "#4A148C",
+                                    "wrap": true
+                                },
+                                {
+                                    "type": "text",
+                                    "text": "แนะนำโดย : นตท.ภาณุพงศ์ พ.",
+                                    "size": "sm",
+                                    "color": "#6A1B9A",
+                                    "wrap": true
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "type": "bubble",
+                        "hero": {
+                            "type": "image",
+                            "url": "https://img2.pic.in.th/pic/7e0e011aaf9d49a4ac54e01ff3353709.gif",
+                            "size": "full",
+                            "aspectMode": "cover",
+                            "aspectRatio": "2.9:3",
+                            "animated": true,
+                            "action": {
+                                "type": "uri",
+                                "label": "เข้าชม",
+                                "uri": "https://youtube.com/shorts/iA5UbGnqCq4"
+                            }
+                        },
+                        "body": {
+                            "type": "box",
+                            "layout": "vertical",
+                            "backgroundColor": "#6699CC",
+                            "contents": [
+                                {
+                                    "type": "text",
+                                    "text": "51 จุดออกสอบพันธะเคมี",
+                                    "weight": "bold",
+                                    "size": "md",
+                                    "color": "#4A148C",
+                                    "wrap": true
+                                },
+                                {
+                                    "type": "text",
+                                    "text": "แนะนำโดย : นตท.นรภัทร ว.",
+                                    "size": "sm",
+                                    "color": "#6A1B9A",
+                                    "wrap": true
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        };
+
+        function displayMessage(id) {
+            document.querySelectorAll('.msg').forEach(el => el.style.display = 'none');
+            const element = document.getElementById(id);
+            if (element) element.style.display = 'block';
+        }
+
+        async function main() {
+            displayMessage('loadingMsg');
+            
+            try {
+                // *** ใช้ LIFF ID ของคุณที่แจ้งมา ***
+                await liff.init({ liffId: "2008884755-cVDyXBhn" });  
+
+                if (!liff.isLoggedIn()) {
+                    liff.login();
+                    return;
+                }
+                
+                if (!liff.isApiAvailable("shareTargetPicker")) {
+                    throw new Error("เครื่องนี้ไม่รองรับการแชร์ หรือยังไม่ได้เปิดสิทธิ์ shareTargetPicker ใน Console");
+                }
+
+                document.getElementById("loadingMsg").style.display = "none";
+
+                // เรียกฟังก์ชันแชร์
+                const result = await liff.shareTargetPicker([flexMessage]);
+                
+                if (result) {
+                    displayMessage('successMsg');
+                    setTimeout(() => liff.closeWindow(), 2000);
+                } else {
+                    // กรณีผู้ใช้กดยกเลิก
+                    liff.closeWindow();
+                }
+
+            } catch (err) {
+                console.error("LIFF Error:", err);
+                const errorMsgElement = document.getElementById('errorMsg');
+                errorMsgElement.innerHTML = `❌ เกิดข้อผิดพลาด: <br>${err.message}`;
+                displayMessage('errorMsg');
+            }
+        }
+
+        main();
+    </script>
+</body>
+</html>
